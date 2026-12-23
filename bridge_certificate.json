@@ -1,0 +1,63 @@
+{
+  "external": {
+    "repository": "https://github.com/takkyu2/square-xxz-lean",
+    "commit": "6aba3acc6e205d384d44f62d09d2c8766e296099",
+    "proof": "Solution.lean",
+    "periodic": "Solution.lean#L368-L370",
+    "neel_sum_rule": "Solution.lean#L857-L859",
+    "neel_lower": "Solution.lean#L1099-L1101",
+    "archive_instructions": "docs/Certificates.md",
+    "replay": "docs/Verification.md",
+    "recorded_axioms": "docs/verified.txt",
+    "sha256": {
+      "Solution.lean": "2043b7a28b45761ac4183ac424f9ef9ba67309dd6c0f0b4b045d91976049014f",
+      "XXZ/Results.lean": "72b3d3886c7d7b2e92b436fa5c31c8e1188299b5eda639ed225bcbe2f8dbdad6",
+      "docs/verified.txt": "97079037ccf69bd782fbf161f40db9be7a03333f6c8ea70adf61ebf1cb2322fc"
+    }
+  },
+  "variables": ["b", "condensate", "bz", "M_squared", "r_squared", "constant"],
+  "constraints": [
+    {
+      "source": "bridge.md: isotropy, transverse",
+      "sign": "=",
+      "row": ["-2", "1", "0", "0", "0", "0"]
+    },
+    {
+      "source": "bridge.md: checkerWindow",
+      "sign": "=",
+      "row": ["-1", "0", "1", "0", "0", "0"]
+    },
+    {
+      "source": "neel_sum_rule",
+      "sign": "=",
+      "row": ["0", "1", "1", "-1/4", "0", "0"]
+    },
+    {
+      "source": "bridge.md: radius definition",
+      "sign": "=",
+      "row": ["0", "0", "0", "-1/4", "1", "0"]
+    },
+    {
+      "source": "neel_lower",
+      "sign": ">=",
+      "row": ["0", "0", "0", "1/4", "0", "-81/10000"]
+    }
+  ],
+  "identities": [
+    {
+      "name": "3 b = M_squared/4",
+      "multipliers": ["-1", "-1", "1", "0", "0"],
+      "target": ["3", "0", "0", "-1/4", "0", "0"]
+    },
+    {
+      "name": "-3 b + r_squared = 0",
+      "multipliers": ["1", "1", "-1", "1", "0"],
+      "target": ["-3", "0", "0", "0", "1", "0"]
+    },
+    {
+      "name": "b >= 27/10000",
+      "multipliers": ["-1/3", "-1/3", "1/3", "0", "1/3"],
+      "target": ["1", "0", "0", "0", "0", "-27/10000"]
+    }
+  ]
+}

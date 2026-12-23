@@ -1,0 +1,7 @@
+Bond, gauge, checker correlation and double commutator verified
+Window comparisons: 45756
+Residual order: b condensate bz M_squared r_squared constant
+3 b = M_squared/4 residuals 0 0 0 0 0 0
+-3 b + r_squared = 0 residuals 0 0 0 0 0 0
+b >= 27/10000 residuals 0 0 0 0 0 0
+Given the cited Lean theorems, M for PC-90588 = 27/10000
